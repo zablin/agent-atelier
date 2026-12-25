@@ -1,0 +1,45 @@
+{
+  "name": "dsh-yat-sen-theme",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "逸仙—雨庭（Misty Courtyard）— moon-white paper, rainy Jiangnan ink blue and cinnabar blossoms, inspired by Azur Lane's Yat Sen.",
+  "license": "MIT",
+  "author": "zablin",
+  "keywords": ["dsh", "deepseek-harness", "dsh-plugin", "theme", "yat-sen", "azur-lane"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "preview.png",
+    "preview-chat.png",
+    "assets/yat-sen.jpg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zablin/agent-atelier.git",
+    "directory": "DeepSeek Harness/themes/逸仙—雨庭"
+  },
+  "homepage": "https://github.com/zablin/agent-atelier/tree/main/DeepSeek%20Harness/themes/%E9%80%B8%E4%BB%99%E2%80%94%E9%9B%A8%E5%BA%AD#readme",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
+    }
+  }
+}

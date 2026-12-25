@@ -1,0 +1,358 @@
+/* ============================================================================
+   逸仙—雨庭 · Misty Courtyard  ——  DSH 主题样式表
+   ----------------------------------------------------------------------------
+   配色取自《碧蓝航线》逸仙：夜雨蒙蒙的江南园林、深靛蓝纸伞、月白衣襟、
+   朱砂花心与鎏金流苏。
+     · 侧栏  → 雨夜深靛（薄雾、鎏金细线）
+     · 中栏  → 月白宣纸（半透明、柔焦，文字仍为松烟墨色）
+     · 右栏  → 雨过天青的浅色琉璃
+     · 点缀  → 朱砂与旧金
+   Token 由 overrideTokens 注入；本文件只负责“质感”，不改变任何布局尺寸。
+   ========================================================================== */
+
+html[data-dsh-yat-sen] {
+  color-scheme: light !important;
+  background-color: #0e1c30 !important;
+}
+
+html[data-dsh-yat-sen] body {
+  background-color: #132338 !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7, 17, 32, 0.22) 0%,
+      rgba(7, 17, 32, 0.05) 24%,
+      rgba(7, 17, 32, 0) 55%,
+      rgba(7, 17, 32, 0.16) 100%
+    ),
+    url("__YS_WALLPAPER__") !important;
+  background-position: center top, 64% 42% !important;
+  background-size: cover, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  color: var(--dsw-alias-label-primary);
+}
+
+html[data-dsh-yat-sen] ::selection {
+  background: rgba(168, 68, 58, 0.26);
+  color: #172130;
+}
+
+/* ───────────────────────────── 外框 / 标题栏 ───────────────────────────── */
+
+/* Windows 下 frame 默认铺一层 sidebar-fill，会盖住壁纸；让中心与右栏直接
+   叠在壁纸上。顶部标题栏的底色由 frame::before 单独给一层月白纸色。 */
+html[data-dsh-yat-sen] [class*="mP3x-q_frame"] {
+  background-color: transparent !important;
+}
+
+html[data-dsh-yat-sen] [class*="mP3x-q_frame"]::before {
+  background: linear-gradient(
+    90deg,
+    rgba(247, 241, 230, 0.95) 0%,
+    rgba(252, 248, 241, 0.86) 42%,
+    rgba(247, 240, 229, 0.92) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.04);
+  backdrop-filter: blur(12px) saturate(1.04);
+  box-shadow: inset 0 -1px 0 rgba(180, 142, 90, 0.24);
+}
+
+html[data-dsh-yat-sen] [data-shell-bottom] {
+  background: rgba(250, 246, 237, 0.62) !important;
+}
+
+/* ───────────────────────────── 中栏 · 宣纸 ───────────────────────────── */
+
+html[data-dsh-yat-sen] [data-ys-center] {
+  /* 让中栏里所有“底色”都让位给这层宣纸 */
+  --dsw-alias-bg-base: transparent;
+
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 253, 247, 0.50) 0%, rgba(255, 253, 247, 0) 52%),
+    radial-gradient(100% 80% at 100% 100%, rgba(232, 216, 188, 0.34) 0%, rgba(232, 216, 188, 0) 56%),
+    linear-gradient(
+      180deg,
+      rgba(252, 248, 241, 0.78) 0%,
+      rgba(250, 245, 236, 0.70) 50%,
+      rgba(247, 240, 229, 0.68) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(1.02);
+  backdrop-filter: blur(7px) saturate(1.02);
+  box-shadow:
+    inset 30px 0 46px -42px rgba(15, 33, 56, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* 新建会话的迎宾页：纸更薄一点，让画里的花枝与雨巷透出来 */
+html[data-dsh-yat-sen] [data-ys-center]:has([data-phase="hero"]) {
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 253, 247, 0.42) 0%, rgba(255, 253, 247, 0) 52%),
+    radial-gradient(100% 80% at 100% 100%, rgba(232, 216, 188, 0.24) 0%, rgba(232, 216, 188, 0) 56%),
+    linear-gradient(
+      180deg,
+      rgba(252, 248, 241, 0.54) 0%,
+      rgba(250, 245, 236, 0.42) 55%,
+      rgba(247, 240, 229, 0.46) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(3px) saturate(1.04);
+  backdrop-filter: blur(3px) saturate(1.04);
+}
+
+/* 迎宾标题：一点楷体的书卷气 */
+html[data-dsh-yat-sen] [data-ys-center] [data-phase="hero"] [class*="_headline"] {
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "SimSun", serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #243a52;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* 会话滚动区底部：给输入卡垫一层与宣纸同色的渐隐，消息从下面滚过时不糊字 */
+html[data-dsh-yat-sen] [data-ys-center] [data-phase="active"] [class*="_composerSeat"] {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 238, 0) 0px,
+    rgba(250, 246, 238, 0.72) 36px,
+    rgba(250, 246, 238, 0.86) 100%
+  ) !important;
+}
+
+/* 用户消息：月白纸上的朱砂印 */
+html[data-dsh-yat-sen] [data-message-bubble] {
+  background:
+    linear-gradient(180deg, rgba(168, 68, 58, 0.115) 0%, rgba(168, 68, 58, 0.075) 100%) !important;
+  border-radius: 18px 18px 6px 18px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(168, 68, 58, 0.18),
+    0 6px 16px -12px rgba(70, 40, 28, 0.35);
+  color: #2a211d;
+}
+
+/* 输入卡：一滴落在宣纸上的暖白瓷 */
+html[data-dsh-yat-sen] [data-ys-composer] {
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(252, 247, 238, 0.88) 100%) !important;
+  border: 1px solid rgba(182, 146, 92, 0.42) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 22px 46px -26px rgba(21, 39, 62, 0.50),
+    0 6px 16px -10px rgba(21, 39, 62, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+html[data-dsh-yat-sen] [data-ys-composer]:focus-within {
+  border-color: rgba(168, 68, 58, 0.55) !important;
+  box-shadow:
+    0 22px 50px -24px rgba(21, 39, 62, 0.56),
+    0 0 0 3px rgba(168, 68, 58, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+}
+
+/* ───────────────────────────── 右栏 · 雨过天青 ───────────────────────────── */
+
+html[data-dsh-yat-sen] [data-rightbar-col] {
+  --dsw-alias-bg-base: transparent;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(251, 247, 240, 0.94) 0px,
+      rgba(251, 247, 240, 0.88) 64px,
+      rgba(251, 247, 240, 0.72) 118px,
+      rgba(251, 247, 240, 0.42) 176px,
+      rgba(251, 247, 240, 0.20) 240px,
+      rgba(251, 247, 240, 0.10) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(1.6px) saturate(1.03);
+  backdrop-filter: blur(1.6px) saturate(1.03);
+  box-shadow: inset 1px 0 0 rgba(180, 142, 90, 0.26);
+}
+
+html[data-dsh-yat-sen] [data-rightbar-col] > * {
+  background-color: transparent !important;
+}
+
+/* 右栏标题的“任务管理 / 时间线”字色压稳一点 */
+html[data-dsh-yat-sen] [data-rightbar-col] button {
+  text-underline-offset: 4px;
+}
+
+/* ───────────────────────────── 左栏 · 雨夜听花 ───────────────────────────── */
+
+html[data-dsh-yat-sen] [data-ys-sidebar] {
+  /* 深色表面 —— 只在这里生效，弹出的菜单仍走浅色纸面 */
+  --dsw-alias-bg-base: rgba(17, 32, 52, 0.92);
+  --dsw-alias-bg-layer-1: rgba(255, 255, 255, 0.055);
+  --dsw-alias-bg-layer-2: rgba(255, 255, 255, 0.08);
+  --dsw-alias-bg-layer-3: rgba(22, 40, 62, 0.95);
+  --dsw-alias-bg-module-platform: rgba(255, 255, 255, 0.055);
+  --dsw-alias-bg-overlay: #172b45;
+  --dsw-specific-sidebar-fill: rgba(15, 30, 50, 0.72);
+  --dsw-specific-sidebar-nav-item-active: rgba(232, 200, 146, 0.16);
+  --dsw-specific-sidebar-nav-item-active-accent: rgba(232, 200, 146, 0.28);
+  --dsw-specific-selector: rgba(255, 255, 255, 0.09);
+  --dsw-specific-input-major: rgba(255, 255, 255, 0.09);
+  --dsw-specific-tip: rgba(255, 255, 255, 0.10);
+  --dsw-specific-file-upload-track: rgba(255, 255, 255, 0.09);
+  --dsw-specific-bubble: rgba(232, 200, 146, 0.16);
+  --dsw-specific-menu: #172c46;
+  --dsw-menu-surface-fill: rgba(21, 39, 62, 0.95);
+  --dsw-alias-menu-group-header-fill: rgba(21, 39, 62, 0.95);
+  --dsw-alias-bg-multi-select: rgba(232, 200, 146, 0.14);
+
+  /* 字 */
+  --dsw-alias-label-primary: #f2ecde;
+  --dsw-alias-label-secondary: #d5dde7;
+  --dsw-alias-label-tertiary: #b3c1d2;
+  --dsw-alias-label-caption: #95a6ba;
+  --dsw-alias-label-dimmed: #7f90a5;
+  --dsw-alias-label-primary-bluish: #f2ecde;
+  --dsw-alias-label-primary-dimmed: #dde4ec;
+  --dsw-alias-label-primary-foreground: #fff9ee;
+  --dsw-alias-label-on-color: #fff9ee;
+  /* 品牌字标里 HARNESS 胶囊的反白文字：奶油色徽章上要用深靛字 */
+  --dsw-alias-label-primary-inverted: #14273d;
+  --dsw-alias-label-document-preview: #e9e3d5;
+  --dsw-alias-menu-icon: #d2deec;
+  --dsw-alias-link: #efd59a;
+  --dsw-alias-brand-primary: #e8ca92;
+  --dsw-alias-brand-primary-invert: #e8ca92;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #e8ca92;
+  --dsw-alias-brand-text: #f3dba8;
+
+  /* 线 */
+  --dsw-alias-border-l1: rgba(233, 213, 178, 0.10);
+  --dsw-alias-border-l2: rgba(233, 213, 178, 0.16);
+  --dsw-alias-border-l3: rgba(233, 213, 178, 0.20);
+  --dsw-alias-border-l4: rgba(233, 213, 178, 0.30);
+  --dsw-alias-border-selected: rgba(232, 200, 146, 0.55);
+  --dsw-alias-appearance-selected-fill: rgba(232, 200, 146, 0.12);
+  --dsw-alias-appearance-selected-border: rgba(232, 200, 146, 0.55);
+
+  /* 交互与表面 */
+  --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.075);
+  --dsw-alias-interactive-bg-active: rgba(255, 255, 255, 0.12);
+  --dsw-alias-interactive-bg-hover-accent: rgba(232, 200, 146, 0.14);
+  --dsw-alias-interactive-bg-hover-danger: rgba(222, 120, 104, 0.18);
+  --dsw-alias-interactive-bg-hover-solid: rgba(34, 56, 83, 0.96);
+  --dsw-alias-button-elevated-fill: rgba(255, 255, 255, 0.07);
+  --dsw-alias-button-elevated-hover: rgba(255, 255, 255, 0.12);
+  --dsw-alias-button-floating-fill: rgba(255, 255, 255, 0.09);
+  --dsw-alias-button-floating-hover: rgba(255, 255, 255, 0.16);
+  --dsw-alias-button-ghost-active-fill: rgba(232, 200, 146, 0.16);
+  --dsw-alias-button-ghost-active-hover: rgba(232, 200, 146, 0.24);
+  --dsw-alias-button-ghost-active-border: rgba(232, 200, 146, 0.50);
+  --dsw-alias-button-primary-fill: #b2503f;
+  --dsw-alias-button-primary-hover: #9a4032;
+  --dsw-alias-button-primary-dimmed: rgba(178, 80, 63, 0.35);
+  --dsw-alias-button-info-fill: #d1ad72;
+  --dsw-alias-button-info-hover: #c19a5b;
+  --dsw-alias-button-contrast-fill: #f2ecde;
+  --dsw-alias-card-fill: rgba(255, 255, 255, 0.055);
+  --dsw-alias-card-fill-hover: rgba(255, 255, 255, 0.095);
+  --dsw-alias-card-tile-fill: rgba(255, 255, 255, 0.045);
+  --dsw-alias-bg-skeleton: rgba(255, 255, 255, 0.08);
+
+  /* 状态 */
+  --dsw-alias-state-business-primary: #e8ca92;
+  --dsw-alias-state-business-tertiary: rgba(232, 200, 146, 0.14);
+  --dsw-alias-state-success-primary: #a8ccb2;
+  --dsw-alias-state-success-secondary: #c3ddc8;
+  --dsw-alias-state-success-tertiary: rgba(168, 204, 178, 0.14);
+  --dsw-alias-state-error-primary: #f09a8d;
+  --dsw-alias-state-error-secondary: #f4b3a8;
+  --dsw-alias-state-warn-primary: #e0bc7f;
+  --dsw-alias-state-warn-secondary: #ecd3a1;
+  --dsw-alias-state-warn-tertiary: rgba(224, 188, 127, 0.16);
+  --dsw-alias-state-warn-label: #ecd3a1;
+  --dsw-alias-state-done-primary: #b9b3de;
+  --dsw-alias-state-idle-primary: #67788c;
+  --dsw-alias-switch-thumb: #f5ecd9;
+  --dsw-alias-toast-bg: #1c2f46;
+  --dsw-alias-toast-label: #fbf5e8;
+  --dsw-alias-toast-action: #f0cf94;
+  --dsw-alias-tooltip-bg: #15263c;
+  --dsw-alias-tooltip-label: #f8f1e3;
+  --dsw-alias-tooltip-key-bg: rgba(255, 255, 255, 0.14);
+  --dsw-alias-trajectory-accent: #e8ca92;
+
+  /* 滚动条与 markdown 代码（侧栏内的预览） */
+  --dsw-alias-scrollbar-bg-l1: rgba(255, 255, 255, 0.14);
+  --dsw-alias-scrollbar-bg-l2: rgba(255, 255, 255, 0.16);
+  --dsw-alias-scrollbar-hover-l1: rgba(255, 255, 255, 0.26);
+  --dsw-alias-scrollbar-hover-l2: rgba(255, 255, 255, 0.28);
+  --dsw-alias-markdown-code-block: rgba(255, 255, 255, 0.06);
+  --dsw-alias-markdown-code-block-banner: rgba(255, 255, 255, 0.08);
+  --dsw-alias-markdown-inline-code: rgba(255, 255, 255, 0.09);
+  --dsw-alias-markdown-tag: rgba(232, 200, 146, 0.14);
+
+  background:
+    radial-gradient(120% 46% at 0% 0%, rgba(78, 112, 150, 0.34) 0%, rgba(78, 112, 150, 0) 56%),
+    linear-gradient(
+      180deg,
+      rgba(16, 35, 58, 0.80) 0%,
+      rgba(9, 22, 39, 0.88) 52%,
+      rgba(12, 28, 47, 0.86) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+  /* 用 inset 细线代替 border，避免任何 1px 的布局位移 */
+  border-right: none !important;
+  box-shadow:
+    inset -1px 0 0 rgba(232, 200, 146, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  color: #f2ecde;
+}
+
+/* SidebarRoot 自带 sidebar-fill 背景，这里让外层渐变透出来 */
+html[data-dsh-yat-sen] [data-ys-sidebar] > * {
+  background-color: transparent !important;
+}
+
+/* 品牌区下面的一缕金线，像画心装的裱边 */
+html[data-dsh-yat-sen] [data-ys-sidebar] [class*="_logoRow"] {
+  box-shadow: inset 0 -1px 0 rgba(232, 200, 146, 0.16);
+}
+
+/* 侧栏里的“选中项”用旧金色的小竖条做引子（DSH 自身会读 active token） */
+html[data-dsh-yat-sen] [data-ys-sidebar] [aria-current="page"] {
+  text-shadow: 0 0 12px rgba(232, 200, 146, 0.22);
+}
+
+/* ───────────────────────────── 深色偏好兜底 ─────────────────────────────
+   主题在任何 color-scheme 偏好下都保持这张“月白宣纸”。若系统/用户切到深色，
+   DSH 会给 body 加 data-ds-dark-theme；下面把少量不经 token 的深色变量压回浅色。 */
+
+html[data-dsh-yat-sen] body[data-ds-dark-theme] {
+  --shiki-foreground: var(--dsw-alias-label-primary);
+  --shiki-background: var(--dsw-alias-markdown-code-block);
+  --shiki-token-constant: #1c7ed6 !important;
+  --shiki-token-string: #2f9e44 !important;
+  --shiki-token-comment: #868e96 !important;
+  --shiki-token-keyword: #d6336c !important;
+  --shiki-token-parameter: #e8590c !important;
+  --shiki-token-function: #6741d9 !important;
+  --shiki-token-string-expression: #2b8a3e !important;
+  --shiki-token-punctuation: #495057 !important;
+  --shiki-token-link: #1971c2 !important;
+  --dsw-linear-gradient-think: linear-gradient(180deg, #fbf7ef 20.19%, rgba(251, 247, 239, 0) 100%) !important;
+  --dsw-linear-think-select: linear-gradient(180deg, #f3e9da 20.19%, rgba(243, 233, 218, 0) 100%) !important;
+  --dsw-alias-onboarding-card-fill: rgba(255, 252, 246, 0.86) !important;
+  --dsw-alias-onboarding-secondary-fill: #fbf7ef !important;
+  --dsw-alias-onboarding-checkbox-border: rgba(33, 52, 76, 0.16) !important;
+}
+
+/* 侧栏本身已经有一整套深色 token；深色偏好下也保持同一套夜晚色 */
+html[data-dsh-yat-sen] [data-ys-sidebar][data-ds-dark-theme],
+html[data-dsh-yat-sen] body[data-ds-dark-theme] [data-ys-sidebar] {
+  --dsw-specific-sidebar-fill: rgba(15, 30, 50, 0.72);
+}
+
+/* ───────────────────────────── 动效偏好 ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html[data-dsh-yat-sen] [data-ys-composer] {
+    transition: none !important;
+  }
+}
