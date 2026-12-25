@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cyberpunk interface">
+  <defs>
+    <linearGradient id="cp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070f"/>
+      <stop offset="0.55" stop-color="#0a0f1e"/>
+      <stop offset="1" stop-color="#1a0a2e"/>
+    </linearGradient>
+    <linearGradient id="cp-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="0.5" stop-color="#a06bff"/>
+      <stop offset="1" stop-color="#ff2d75"/>
+    </linearGradient>
+    <linearGradient id="cp-scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="13" fill="url(#cp-bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="12.5" fill="none" stroke="url(#cp-edge)" stroke-opacity="0.7" stroke-width="1.4"/>
+  <path d="M16 21h13l-8 22H8Z" fill="#ff2d75" fill-opacity="0.9"/>
+  <path d="M33 21h13l-8 22H25Z" fill="url(#cp-edge)" fill-opacity="0.55"/>
+  <path d="M49 21h5l-8 22h-5Z" fill="#00e5ff" fill-opacity="0.9"/>
+  <rect x="8" y="50" width="48" height="1.6" fill="url(#cp-scan)"/>
+  <rect x="8" y="12" width="10" height="1.6" fill="#00e5ff" fill-opacity="0.8"/>
+  <rect x="46" y="12" width="10" height="1.6" fill="#ff2d75" fill-opacity="0.8"/>
+</svg>

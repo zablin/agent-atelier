@@ -1,0 +1,50 @@
+{
+  "name": "dsh-cyberpunk-ui",
+  "version": "1.0.4",
+  "type": "module",
+  "description": "赛博朋克界面（Cyberpunk Interface）— neon night-city palette, glass panels, HUD framing and day/night wallpapers for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "zablin",
+  "keywords": ["dsh", "deepseek-harness", "dsh-plugin", "theme", "cyberpunk"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "preview.png",
+    "assets/wallpaper.svg",
+    "assets/generated/wallpaper.webp",
+    "assets/generated/wallpaper-day.webp",
+    "scripts/make-wallpaper.py"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zablin/agent-atelier.git",
+    "directory": "DeepSeek Harness/themes/赛博朋克界面"
+  },
+  "homepage": "https://github.com/zablin/agent-atelier/tree/main/DeepSeek%20Harness/themes/%E8%B5%9B%E5%8D%9A%E6%9C%8B%E5%85%8B%E7%95%8C%E9%9D%A2#readme",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  }
+}
